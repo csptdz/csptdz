@@ -48,18 +48,14 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:0 16px 28px}
     </div>
   </div>
 </header>
-<main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>لا توجد نتائج مطابقة.</div></main>
-<footer>الأمثلة المعروضة تجريبية، وسنستبدلها بمحتواك الحقيقي لاحقاً.</footer>
+<main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden>لا توجد عناصر مطابقة في هذا القسم بعد.</div></main>
+<footer>© CSPTDZ.COM</footer>
 <div id="note" role="status"></div>
 <script>
 // الكتالوج: مصفوفة بسيطة الآن. لاحقاً نستبدلها بقراءة من قاعدة البيانات (Supabase أو Firebase).
 const ITEMS=[
- {t:"app",i:"📱",n:"تطبيق تجريبي 1",d:"وصف قصير للتطبيق يوضح فائدته.",s:"12 ميغابايت",v:"1.0"},
- {t:"app",i:"🎮",n:"تطبيق تجريبي 2",d:"مثال آخر على بطاقة تطبيق في المتجر.",s:"48 ميغابايت",v:"2.3"},
- {t:"app",i:"🛠️",n:"أداة تجريبية",d:"أداة صغيرة مفيدة لسطح المكتب.",s:"6 ميغابايت",v:"0.9"},
- {t:"file",i:"📄",n:"ملف PDF تجريبي",d:"دليل أو كتاب أو وثيقة جاهزة للتحميل.",s:"2 ميغابايت",v:"PDF"},
- {t:"file",i:"🗂️",n:"حزمة ملفات",d:"مجموعة ملفات مضغوطة في أرشيف واحد.",s:"25 ميغابايت",v:"ZIP"},
- {t:"file",i:"🎨",n:"قوالب تصميم",d:"قوالب جاهزة للاستخدام والتعديل.",s:"15 ميغابايت",v:"PSD"}
+ {t:"app",i:"🧮",n:"محاكي الآلة الحاسبة Casio fx-570ES PLUS",d:"محاكي للآلة الحاسبة العلمية كاسيو fx-570ES PLUS، يعمل كما تعمل الآلة الأصلية.",s:"",v:""},
+ {t:"app",i:"📚",n:"المكتبة التراثية",d:"تطبيق يجمع كتب التراث والمراجع العربية في مكتبة واحدة سهلة التصفح.",s:"",v:""}
 ];
 let tab="all";
 const $=id=>document.getElementById(id);
@@ -67,7 +63,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function render(){
   const q=$("q").value.trim().toLowerCase();
   const list=ITEMS.filter(x=>(tab==="all"||x.t===tab)&&(x.n+x.d).toLowerCase().includes(q));
-  $("grid").innerHTML=list.map((x,k)=>`<div class="card"><div class="top"><div class="ic">${x.i}</div><div><h3>${esc(x.n)}</h3><div class="meta">${x.t==="app"?"تطبيق":"ملف"} · ${esc(x.v)} · ${esc(x.s)}</div></div></div><p>${esc(x.d)}</p><button class="dl" data-n="${esc(x.n)}">تحميل</button></div>`).join("");
+  $("grid").innerHTML=list.map((x,k)=>`<div class="card"><div class="top"><div class="ic">${x.i}</div><div><h3>${esc(x.n)}</h3><div class="meta">${[x.t==="app"?"تطبيق":"ملف",x.v,x.s].filter(Boolean).map(esc).join(" · ")}</div></div></div><p>${esc(x.d)}</p><button class="dl" data-n="${esc(x.n)}">تحميل</button></div>`).join("");
   $("empty").hidden=list.length>0;
 }
 $("q").addEventListener("input",render);
