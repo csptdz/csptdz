@@ -30,6 +30,7 @@ main{max-width:960px;margin:auto;padding:12px 16px 40px}
 .card h3{margin:0;font-size:1.05rem}
 .meta{color:var(--mu);font-size:.85rem}
 .card p{margin:0;color:var(--mu);font-size:.92rem;flex:1}
+a.dl{text-decoration:none;text-align:center;display:block}
 .empty{text-align:center;color:var(--mu);padding:40px 0}
 #note{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:12px;display:none;text-align:center}
 footer{text-align:center;color:var(--mu);font-size:.85rem;padding:0 16px 28px}
@@ -54,7 +55,7 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:0 16px 28px}
 <script>
 // الكتالوج: مصفوفة بسيطة الآن. لاحقاً نستبدلها بقراءة من قاعدة البيانات (Supabase أو Firebase).
 const ITEMS=[
- {t:"app",i:"🧮",n:"محاكي الآلة الحاسبة Casio fx-570ES PLUS",d:"محاكي للآلة الحاسبة العلمية كاسيو fx-570ES PLUS، يعمل كما تعمل الآلة الأصلية.",s:"",v:""},
+ {t:"app",i:"🧮",n:"محاكي الآلة الحاسبة Casio fx-570ES PLUS",d:"محاكي للآلة الحاسبة العلمية كاسيو fx-570ES PLUS، يعمل كما تعمل الآلة الأصلية.",s:"",v:"",u:""},
  {t:"app",i:"📚",n:"المكتبة التراثية",d:"تطبيق يجمع كتب التراث والمراجع العربية في مكتبة واحدة سهلة التصفح.",s:"185MB",v:"1.2",u:"https://github.com/csptdz/csptdz/releases/download/csptdz/islamiclebrary1.2.apk"},
 ];
 let tab="all";
@@ -63,7 +64,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function render(){
   const q=$("q").value.trim().toLowerCase();
   const list=ITEMS.filter(x=>(tab==="all"||x.t===tab)&&(x.n+x.d).toLowerCase().includes(q));
-  $("grid").innerHTML=list.map((x,k)=>`<div class="card"><div class="top"><div class="ic">${x.i}</div><div><h3>${esc(x.n)}</h3><div class="meta">${[x.t==="app"?"تطبيق":"ملف",x.v,x.s].filter(Boolean).map(esc).join(" · ")}</div></div></div><p>${esc(x.d)}</p><button class="dl" data-n="${esc(x.n)}">تحميل</button></div>`).join("");
+  $("grid").innerHTML=list.map((x,k)=>`<div class="card"><div class="top"><div class="ic">${x.i}</div><div><h3>${esc(x.n)}</h3><div class="meta">${[x.t==="app"?"تطبيق":"ملف",x.v,x.s].filter(Boolean).map(esc).join(" · ")}</div></div></div><p>${esc(x.d)}</p>${x.u?`<a class="dl" href="${esc(x.u)}" target="_blank" rel="noopener">تحميل</a>`:`<button class="dl" data-n="${esc(x.n)}">تحميل</button>`}</div>`).join("");
   $("empty").hidden=list.length>0;
 }
 $("q").addEventListener("input",render);
