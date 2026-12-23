@@ -6,6 +6,7 @@
 <meta name="claude:search" content="متجر عربي لتحميل التطبيقات والملفات باسم CSPTDZ.COM. يمكن البحث في الكتالوج وتصفيته بين التطبيقات والملفات. تصميم نظيف يدعم الوضع الداكن، يشبه متاجر التطبيقات ومواقع تحميل الملفات.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="CSPTDZ.COM متجر عربي لتحميل التطبيقات والملفات: المكتبة التراثية ومحاكي الآلة الحاسبة Casio fx-570ES PLUS.">
+<link rel="icon" href="logo.png">
 <link rel="canonical" href="https://csptdz.github.io/csptdz/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CSPTDZ.COM – متجر التطبيقات والملفات">
@@ -21,12 +22,15 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.6}
 header{padding:28px 16px 8px;max-width:960px;margin:auto}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.mark{width:60px;height:60px;border-radius:16px;object-fit:contain;background:var(--card);border:1px solid var(--bd);flex:none}
 .logo{font-size:1.6rem;font-weight:800;letter-spacing:.5px}
 .logo span{color:var(--ac)}
-.sub{color:var(--mu);margin:4px 0 16px}
+.sub{color:var(--mu);margin:0}
+.brand+.bar{margin-top:16px}
 .bar{display:flex;gap:10px;flex-wrap:wrap}
 input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
-.tabs{display:flex;gap:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button,.dl{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 16px;border-radius:12px;cursor:pointer}
 .tabs button.on,.dl{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
 main{max-width:960px;margin:auto;padding:12px 16px 40px}
@@ -45,13 +49,19 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:0 16px 28px}
 </head>
 <body>
 <header>
-  <div class="logo">CSPTDZ<span>.COM</span></div>
-  <p class="sub">متجر التطبيقات والملفات</p>
+  <div class="brand">
+    <img class="mark" src="logo.png" alt="شعار CSPTDZ.COM" onerror="this.remove()">
+    <div>
+      <div class="logo">CSPTDZ<span>.COM</span></div>
+      <p class="sub">متجر التطبيقات والملفات</p>
+    </div>
+  </div>
   <div class="bar">
     <input id="q" type="search" placeholder="ابحث عن تطبيق أو ملف…" aria-label="بحث">
     <div class="tabs" id="tabs">
       <button class="on" data-t="all">الكل</button>
-      <button data-t="app">تطبيقات</button>
+      <button data-t="app">تطبيقات أندرويد</button>
+      <button data-t="win">برامج ويندوز</button>
       <button data-t="file">ملفات</button>
     </div>
   </div>
@@ -63,16 +73,17 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:0 16px 28px}
 // الكتالوج: مصفوفة بسيطة الآن. لاحقاً نستبدلها بقراءة من قاعدة البيانات (Supabase أو Firebase).
 const ITEMS=[
  {t:"app",i:"🧮",n:"محاكي الآلة الحاسبة Casio fx-570ES PLUS",d:"محاكي للآلة الحاسبة العلمية كاسيو fx-570ES PLUS، يعمل كما تعمل الآلة الأصلية.",s:"30MB",v:"2.1",u:"https://github.com/csptdz/csptdz/releases/download/csptdz2/casio.570es_fx_New.logo3.5.version.2.1.pro.apk"},
- {t:"app",i:"📲",n:"محاكي الآلة الحاسبة Casio fx-570ES PLUS",d:"محاكي للآلة الحاسبة العلمية كاسيو fx-570ES PLUS",s:"10MB",v:"2.1",u:"https://github.com/csptdz/csptdz/releases/download/Casio-win10/Casio.fx570es.plus.2.1pro.exe"},
+ {t:"win",i:"🖥️",n:"محاكي الآلة الحاسبة Casio fx-570ES PLUS للويندوز",d:"محاكي للآلة الحاسبة العلمية كاسيو fx-570ES PLUS",s:"10MB",v:"2.1",u:"https://github.com/csptdz/csptdz/releases/download/Casio-win10/Casio.fx570es.plus.2.1pro.exe"},
  {t:"app",i:"📚",n:"المكتبة التراثية",d:"تطبيق يجمع كتب التراث والمراجع العربية في مكتبة واحدة سهلة التصفح.",s:"185MB",v:"1.2",u:"https://github.com/csptdz/csptdz/releases/download/csptdz/islamiclebrary1.2.apk"},
 ];
+const L={app:"تطبيق أندرويد",win:"برنامج ويندوز",file:"ملف"};
 let tab="all";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function render(){
   const q=$("q").value.trim().toLowerCase();
   const list=ITEMS.filter(x=>(tab==="all"||x.t===tab)&&(x.n+x.d).toLowerCase().includes(q));
-  $("grid").innerHTML=list.map((x,k)=>`<div class="card"><div class="top"><div class="ic">${x.i}</div><div><h3>${esc(x.n)}</h3><div class="meta">${[x.t==="app"?"تطبيق":"ملف",x.v,x.s].filter(Boolean).map(esc).join(" · ")}</div></div></div><p>${esc(x.d)}</p>${x.u?`<a class="dl" href="${esc(x.u)}" target="_blank" rel="noopener">تحميل</a>`:`<button class="dl" data-n="${esc(x.n)}">تحميل</button>`}</div>`).join("");
+  $("grid").innerHTML=list.map((x,k)=>`<div class="card"><div class="top"><div class="ic">${x.i}</div><div><h3>${esc(x.n)}</h3><div class="meta">${[L[x.t],x.v,x.s].filter(Boolean).map(esc).join(" · ")}</div></div></div><p>${esc(x.d)}</p>${x.u?`<a class="dl" href="${esc(x.u)}" target="_blank" rel="noopener">تحميل</a>`:`<button class="dl" data-n="${esc(x.n)}">تحميل</button>`}</div>`).join("");
   $("empty").hidden=list.length>0;
 }
 $("q").addEventListener("input",render);
